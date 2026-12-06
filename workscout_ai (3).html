@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover remote and online job opportunities from around the world with WorkScout AI.">
+  <title>WorkScout AI — Find your next online opportunity</title>
+  <style>
+    :root {
+      --navy: #101b35;
+      --navy-2: #172747;
+      --blue: #356df3;
+      --mint: #72d5b0;
+      --ink: #172033;
+      --muted: #68758b;
+      --line: #e5eaf2;
+      --paper: #f6f8fc;
+      --white: #fff;
+      --radius: 18px;
+      --shadow: 0 14px 40px rgba(16, 27, 53, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      background: var(--navy);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.12rem; letter-spacing: -.03em; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: var(--navy); background: var(--mint); font-weight: 900; }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: #d7deeb; font-size: .93rem; }
+    .nav-links a:hover { color: white; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn { border: 0; cursor: pointer; border-radius: 11px; padding: 11px 17px; font-weight: 700; transition: .18s ease; display: inline-flex; justify-content: center; align-items: center; gap: 8px; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--blue); color: white; box-shadow: 0 8px 18px rgba(53,109,243,.22); }
+    .btn-primary:hover { background: #255de3; }
+    .btn-outline { background: transparent; color: white; border: 1px solid rgba(255,255,255,.28); }
+    .btn-light { background: white; color: var(--navy); border: 1px solid var(--line); }
+    .hero { background: radial-gradient(circle at 85% 20%, rgba(114,213,176,.17), transparent 28%), linear-gradient(135deg, var(--navy), #172b50); color: white; padding: 82px 0 88px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+    .eyebrow { color: var(--mint); text-transform: uppercase; font-size: .76rem; letter-spacing: .15em; font-weight: 800; }
+    h1 { font-size: clamp(2.6rem, 5vw, 4.35rem); line-height: 1.04; letter-spacing: -.055em; margin: 16px 0 20px; max-width: 680px; }
+    .hero-copy { color: #c7d2e4; font-size: 1.08rem; max-width: 590px; }
+    .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .hero-note { color: #aebbd0; font-size: .83rem; margin-top: 17px; }
+    .hero-card { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.13); border-radius: 22px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,.16); }
+    .hero-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; color: #dce5f2; font-size: .88rem; }
+    .live-pill { color: #9af0ce; background: rgba(114,213,176,.13); padding: 5px 9px; border-radius: 99px; font-size: .72rem; font-weight: 800; }
+    .mini-job { background: white; color: var(--ink); padding: 15px; border-radius: 14px; margin-top: 11px; display: flex; gap: 12px; align-items: center; }
+    .job-icon { width: 42px; height: 42px; border-radius: 12px; background: #edf2ff; display: grid; place-items: center; color: var(--blue); font-weight: 900; flex: 0 0 auto; }
+    .mini-job strong { display: block; font-size: .91rem; }
+    .mini-job small { color: var(--muted); }
+    .mini-tag { margin-left: auto; color: #167b58; background: #e7f8f1; border-radius: 8px; padding: 5px 8px; font-size: .7rem; font-weight: 800; white-space: nowrap; }
+    section { padding: 68px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 25px; }
+    .section-head h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.35rem); letter-spacing: -.04em; color: var(--navy); }
+    .section-head p { margin: 7px 0 0; color: var(--muted); }
+    .search-panel { background: white; padding: 14px; border: 1px solid var(--line); border-radius: 16px; display: grid; grid-template-columns: 1fr 210px auto; gap: 10px; box-shadow: var(--shadow); }
+    .field { width: 100%; border: 1px solid var(--line); background: #fbfcff; border-radius: 10px; padding: 13px 14px; outline: none; color: var(--ink); }
+    .field:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(53,109,243,.1); }
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin: 18px 0 25px; }
+    .filter { border: 1px solid var(--line); background: white; color: #59667c; padding: 8px 13px; border-radius: 99px; cursor: pointer; font-size: .84rem; font-weight: 650; }
+    .filter.active, .filter:hover { background: #eaf0ff; color: var(--blue); border-color: #cbd8ff; }
+    .job-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .job-card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: 0 6px 20px rgba(16,27,53,.035); display: flex; flex-direction: column; min-height: 250px; }
+    .job-card-top { display: flex; align-items: center; gap: 11px; }
+    .company-icon { width: 43px; height: 43px; border-radius: 13px; background: #f0f3fa; display: grid; place-items: center; font-weight: 900; color: var(--navy-2); }
+    .job-card h3 { margin: 17px 0 4px; font-size: 1.08rem; letter-spacing: -.02em; }
+    .company { color: var(--muted); font-size: .87rem; }
+    .job-meta { display: flex; flex-wrap: wrap; gap: 7px; margin: 13px 0; }
+    .chip { background: #f2f5fa; color: #59667c; border-radius: 7px; padding: 5px 8px; font-size: .73rem; font-weight: 700; }
+    .job-desc { color: #66738a; font-size: .88rem; margin: 0 0 17px; }
+    .job-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+    .job-footer small { color: #8994a7; }
+    .text-link { color: var(--blue); font-weight: 800; font-size: .87rem; }
+    .notice { margin-top: 18px; color: #7a6540; background: #fff8e9; border: 1px solid #f4e5bd; padding: 12px 14px; border-radius: 11px; font-size: .82rem; }
+    .features { background: white; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature { border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .feature-symbol { width: 43px; height: 43px; border-radius: 12px; display: grid; place-items: center; background: #edf2ff; color: var(--blue); font-size: 1.25rem; }
+    .feature h3 { margin: 15px 0 6px; }
+    .feature p { margin: 0; color: var(--muted); font-size: .91rem; }
+    .pricing-wrap { background: #eef2fa; }
+    .pricing-card { max-width: 590px; margin: 0 auto; background: white; border: 1px solid var(--line); border-radius: 22px; padding: 30px; box-shadow: var(--shadow); text-align: center; }
+    .price { font-size: 3.4rem; font-weight: 900; color: var(--navy); letter-spacing: -.06em; margin: 8px 0 0; }
+    .price span { font-size: 1rem; letter-spacing: 0; color: var(--muted); font-weight: 600; }
+    .pricing-card p { color: var(--muted); }
+    .payment-options { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 22px 0; }
+    .payment-option { border: 1px solid var(--line); background: #fbfcff; padding: 14px; border-radius: 12px; font-weight: 800; }
+    .payment-option span { display: block; font-size: .77rem; color: var(--muted); font-weight: 500; margin-top: 3px; }
+    .support { background: var(--navy); color: white; }
+    .support .section-head h2 { color: white; }
+    .support .section-head p { color: #bdc9dc; }
+    .support-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .support-item { border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.06); border-radius: 14px; padding: 18px; }
+    .support-item small { display: block; color: #b8c5d9; margin-bottom: 5px; }
+    footer { background: #0b1428; color: #aebbd0; padding: 23px 0; font-size: .83rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(7,14,29,.65); z-index: 30; padding: 20px; align-items: center; justify-content: center; }
+    .modal-backdrop.show { display: flex; }
+    .modal { max-width: 470px; width: 100%; background: white; border-radius: 18px; padding: 25px; box-shadow: 0 25px 80px rgba(0,0,0,.25); }
+    .modal h3 { margin: 0 0 9px; color: var(--navy); }
+    .modal p { color: var(--muted); font-size: .92rem; }
+    .modal-actions { display: flex; justify-content: end; gap: 9px; margin-top: 20px; }
+    .empty { display: none; grid-column: 1/-1; text-align: center; padding: 35px; background: white; border: 1px dashed #ccd5e4; border-radius: 14px; color: var(--muted); }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-card { max-width: 560px; }
+      .job-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .nav { min-height: 66px; }
+      .nav-actions .btn-outline { display: none; }
+      .hero { padding: 60px 0 65px; }
+      section { padding: 52px 0; }
+      .search-panel { grid-template-columns: 1fr; }
+      .job-grid, .feature-grid, .support-grid { grid-template-columns: 1fr; }
+      .section-head { align-items: start; flex-direction: column; }
+      .payment-options { grid-template-columns: 1fr; }
+      .pricing-card { padding: 23px 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="WorkScout AI home">
+        <span class="brand-mark">W</span><span>WorkScout <span style="color:var(--mint)">AI</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#jobs">Find jobs</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#pricing">Access</a>
+        <a href="#support">Support</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-outline" onclick="showNotice('Account registration will be connected when the secure account system is built.')">Log in</button>
+        <button class="btn btn-primary" onclick="showNotice('Account registration will be connected when the secure account system is built.')">Create account</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Global opportunities. Smarter discovery.</div>
+          <h1>Your next online job could be anywhere.</h1>
+          <p class="hero-copy">Discover remote work, freelance projects and online opportunities from around the world. WorkScout AI helps make job searching clearer and more focused.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#jobs">Explore opportunities <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="#how-it-works">How it works</a>
+          </div>
+          <p class="hero-note">One place to explore opportunities. Apply directly with the original job source.</p>
+        </div>
+        <div class="hero-card" aria-label="Example job cards">
+          <div class="hero-card-top"><strong>Opportunity preview</strong><span class="live-pill">AI-READY PLATFORM</span></div>
+          <div class="mini-job"><div class="job-icon">VA</div><div><strong>Virtual Assistant</strong><small>Remote · Example category</small></div><span class="mini-tag">Remote</span></div>
+          <div class="mini-job"><div class="job-icon">TR</div><div><strong>Transcription</strong><small>Freelance · Example category</small></div><span class="mini-tag">Flexible</span></div>
+          <div class="mini-job"><div class="job-icon">CS</div><div><strong>Customer Support</strong><small>Remote · Example category</small></div><span class="mini-tag">Online</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="jobs">
+      <div class="container">
+        <div class="section-head">
+          <div><h2>Explore online opportunities</h2><p>Search by job title or browse a category.</p></div>
+        </div>
+        <div class="search-panel">
+          <input class="field" id="searchInput" type="search" placeholder="Search jobs, skills or keywords..." aria-label="Search jobs">
+          <select class="field" id="categorySelect" aria-label="Choose job category">
+            <option value="all">All categories</option>
+            <option value="assistant">Virtual assistant</option>
+            <option value="writing">Writing</option>
+            <option value="transcription">Transcription</option>
+            <option value="support">Customer support</option>
+            <option value="data">Data entry</option>
+          </select>
+          <button class="btn btn-primary" id="searchButton">Search jobs</button>
+        </div>
+        <div class="filters" aria-label="Quick job filters">
+          <button class="filter active" data-filter="all">All opportunities</button>
+          <button class="filter" data-filter="assistant">Virtual assistant</button>
+          <button class="filter" data-filter="writing">Writing</button>
+          <button class="filter" data-filter="transcription">Transcription</button>
+          <button class="filter" data-filter="support">Customer support</button>
+          <button class="filter" data-filter="data">Data entry</button>
+        </div>
+        <div class="job-grid" id="jobGrid">
+          <article class="job-card" data-category="assistant" data-search="virtual assistant administration scheduling email">
+            <div class="job-card-top"><div class="company-icon">VA</div><div><strong>Example role</strong><div class="company">Virtual Assistant</div></div></div>
+            <h3>Remote Administrative Assistant</h3>
+            <div class="job-meta"><span class="chip">Remote</span><span class="chip">Entry-level may vary</span></div>
+            <p class="job-desc">Example listing preview: administrative support, scheduling and email coordination.</p>
+            <div class="job-footer"><small>Demo content · Not a live vacancy</small><a class="text-link" href="#pricing">View access →</a></div>
+          </article>
+          <article class="job-card" data-category="writing" data-search="writing content copywriter blog articles">
+            <div class="job-card-top"><div class="company-icon">WR</div><div><strong>Example role</strong><div class="company">Writing</div></div></div>
+            <h3>Freelance Content Writer</h3>
+            <div class="job-meta"><span class="chip">Freelance</span><span class="chip">Portfolio useful</span></div>
+            <p class="job-desc">Example listing preview: research and create clear articles or website content.</p>
+            <div class="job-footer"><small>Demo content · Not a live vacancy</small><a class="text-link" href="#pricing">View access →</a></div>
+          </article>
+          <article class="job-card" data-category="transcription" data-search="transcription audio typing captions">
+            <div class="job-card-top"><div class="company-icon">TR</div><div><strong>Example role</strong><div class="company">Transcription</div></div></div>
+            <h3>Audio Transcriptionist</h3>
+            <div class="job-meta"><span class="chip">Freelance</span><span class="chip">Language skills</span></div>
+            <p class="job-desc">Example listing preview: turn audio recordings into accurate written text.</p>
+            <div class="job-footer"><small>Demo content · Not a live vacancy</small><a class="text-link" href="#pricing">View access →</a></div>
+          </article>
+          <article class="job-card" data-category="support" data-search="customer support service chat email helpdesk">
+            <div class="job-card-top"><div class="company-icon">CS</div><div><strong>Example role</strong><div class="company">Customer support</div></div></div>
+            <h3>Online Customer Support</h3>
+            <div class="job-meta"><span class="chip">Remote</span><span class="chip">Communication</span></div>
+            <p class="job-desc">Example listing preview: assist customers through approved chat or email channels.</p>
+            <div class="job-footer"><small>Demo content · Not a live vacancy</small><a class="text-link" href="#pricing">View access →</a></div>
+          </article>
+          <article class="job-card" data-category="data" data-search="data entry spreadsheet records typing">
+            <div class="job-card-top"><div class="company-icon">DE</div><div><strong>Example role</strong><div class="company">Data entry</div></div></div>
+            <h3>Data Entry Assistant</h3>
+            <div class="job-meta"><span class="chip">Online</span><span class="chip">Accuracy</span></div>
+            <p class="job-desc">Example listing preview: update records and organize information in spreadsheets.</p>
+            <div class="job-footer"><small>Demo content · Not a live vacancy</small><a class="text-link" href="#pricing">View access →</a></div>
+          </article>
+          <div class="empty" id="emptyState">No matching demo categories. Try another search.</div>
+        </div>
+        <div class="notice"><strong>Prototype notice:</strong> These are sample cards to demonstrate the layout, not verified vacancies. Before launch, connect approved job feeds or APIs and show the original source, posting date and application link for each real listing.</div>
+      </div>
+    </section>
+
+    <section class="features" id="how-it-works">
+      <div class="container">
+        <div class="section-head"><div><h2>Job searching, made clearer</h2><p>Designed to help people understand opportunities before applying.</p></div></div>
+        <div class="feature-grid">
+          <div class="feature"><div class="feature-symbol">✦</div><h3>AI job summaries</h3><p>Turn lengthy job descriptions into clear summaries of responsibilities and requirements.</p></div>
+          <div class="feature"><div class="feature-symbol">⌕</div><h3>Smarter matching</h3><p>Help users discover roles related to their skills, interests and experience.</p></div>
+          <div class="feature"><div class="feature-symbol">✓</div><h3>Source transparency</h3><p>Show where each vacancy came from and link users to the original application page.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-wrap" id="pricing">
+      <div class="container">
+        <div class="pricing-card">
+          <div class="eyebrow" style="color:var(--blue)">Simple one-time access</div>
+          <h2 style="margin:9px 0 0;color:var(--navy)">Unlock WorkScout AI</h2>
+          <div class="price">KSh 20 <span>once</span></div>
+          <p>One verified payment unlocks the job listings permanently on your account.</p>
+          <div class="payment-options">
+            <div class="payment-option">M-PESA <span>STK Push prompt</span></div>
+            <div class="payment-option">Binance Pay <span>For supported international payments</span></div>
+          </div>
+          <button class="btn btn-primary" style="width:100%" onclick="showNotice('Payment is not live in this prototype. M-PESA Daraja STK Push and an eligible Binance Pay merchant integration must be configured and tested before accepting payments.')">Continue to payment</button>
+          <p style="font-size:.78rem;margin-bottom:0">Payments must be securely verified before access is granted. No job or employment outcome is guaranteed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="support" id="support">
+      <div class="container">
+        <div class="section-head"><div><h2>Need help?</h2><p>Contact the WorkScout AI support team.</p></div></div>
+        <div class="support-grid">
+          <a class="support-item" href="tel:0796938119"><small>Customer support phone</small><strong>0796938119</strong></a>
+          <a class="support-item" href="mailto:workscoutke25@gmail.com"><small>Email support</small><strong>workscoutke25@gmail.com</strong></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> WorkScout AI. All rights reserved.</span>
+      <span>Discover opportunities. Apply at the original source.</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">WorkScout AI prototype</h3>
+      <p id="modalMessage">This feature will be connected during the next development stage.</p>
+      <div class="modal-actions"><button class="btn btn-primary" onclick="closeNotice()">Got it</button></div>
+    </div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const categorySelect = document.getElementById('categorySelect');
+    const cards = [...document.querySelectorAll('.job-card')];
+    const emptyState = document.getElementById('emptyState');
+    const filterButtons = [...document.querySelectorAll('.filter')];
+
+    function filterJobs() {
+      const term = searchInput.value.trim().toLowerCase();
+      const category = categorySelect.value;
+      let visible = 0;
+      cards.forEach(card => {
+        const matchesText = (card.dataset.search + ' ' + card.innerText).toLowerCase().includes(term);
+        const matchesCategory = category === 'all' || card.dataset.category === category;
+        const show = matchesText && matchesCategory;
+        card.style.display = show ? 'flex' : 'none';
+        if (show) visible++;
+      });
+      emptyState.style.display = visible ? 'none' : 'block';
+      filterButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === category));
+    }
+    document.getElementById('searchButton').addEventListener('click', filterJobs);
+    searchInput.addEventListener('input', filterJobs);
+    categorySelect.addEventListener('change', filterJobs);
+    filterButtons.forEach(btn => btn.addEventListener('click', () => {
+      categorySelect.value = btn.dataset.filter;
+      filterJobs();
+    }));
+
+    function showNotice(message) {
+      document.getElementById('modalMessage').textContent = message;
+      document.getElementById('noticeModal').classList.add('show');
+    }
+    function closeNotice() {
+      document.getElementById('noticeModal').classList.remove('show');
+    }
+    document.getElementById('noticeModal').addEventListener('click', e => {
+      if (e.target.id === 'noticeModal') closeNotice();
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
